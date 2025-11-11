@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acolher Invisível - Landing Page</title>
+  <style>
+    :root {
+      --rosa-claro: #ffe6f0;
+      --rosa-escuro: #e60073;
+      --azul-escuro: #2c3e50;
+      --cinza: #f8f8f8;
+      --branco: #fff;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+
+    body { font-family: 'Segoe UI', sans-serif; color: var(--azul-escuro); background: var(--cinza); }
+
+    header {
+      position: fixed; top:0; width:100%; background: var(--rosa-claro); 
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 40px; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 { font-size:1.4rem; color: var(--azul-escuro); }
+    nav a { margin:0 12px; text-decoration:none; font-weight:bold; color: var(--azul-escuro); transition:0.3s; }
+    nav a:hover { color: var(--rosa-escuro); }
+
+    main { margin-top:70px; }
+
+    .hero {
+      height:100vh;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                  url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf') center/cover no-repeat;
+      display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color: var(--branco);
+      padding:20px;
+    }
+
+    .hero h2 { font-size:2.5rem; margin-bottom:15px; }
+    .hero p { font-size:1.2rem; max-width:600px; }
+    .btn { margin-top:20px; padding:12px 25px; border:none; border-radius:25px; background: var(--rosa-escuro); color: var(--branco); font-size:1rem; cursor:pointer; transition:0.3s; }
+    .btn:hover { background:#c0005d; }
+
+    section { padding:80px 20px; text-align:center; }
+    section h2 { font-size:2rem; margin-bottom:15px; color: var(--rosa-escuro); }
+    section p { max-width:800px; margin:0 auto 30px; font-size:1.1rem; }
+
+    .section-img { max-width: 700px; margin:20px auto; border-radius: 15px; box-shadow:0 3px 12px rgba(0,0,0,0.2); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 colunas fixas */
+  gap: 20px;
+  padding: 20px;
+  justify-content: center;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// Seleciona todos os cards
+const cards = document.querySelectorAll('.card');
+
+cards.forEach(card => {
+  card.addEventListener('click', () => {
+    // Verifica se já existe a descrição
+    const existente = card.querySelector('.descricao-card');
+    if (existente) {
+      existente.style.opacity = '0';
+      setTimeout(() => existente.remove(), 300);
+      return;
+    }
+
+    // Cria a descrição
+    const descricao = document.createElement('div');
+    descricao.classList.add('descricao-card');
+    descricao.textContent = card.dataset.descricao || 'Descrição do espaço acolhedor.';
+
+    card.appendChild(descricao);
+
+    // Mostra a descrição com animação
+    setTimeout(() => {
+      descricao.style.opacity = '1';
+      descricao.style.top = '-80px';
+    }, 10);
+  });
+});
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  color: var(--rosa-escuro);
+  margin-bottom: 10px;
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Acolher Invisível</h1>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#objetivos">Objetivos</a>
+      <a href="#parceiros">Parceiros</a>
+      <a href="#espacos">Espaços</a>
+      <a href="#">Entrar</a>
+      <a href="#">Cadastrar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Inclusão que se sente, mesmo quando não se vê</h2>
+      <p>Transformando restaurantes, museus, bibliotecas e parques em espaços acessíveis para pessoas com deficiências ocultas.</p>
+      <button class="btn">Saiba Mais</button>
+    </section>
+
+    <section id="sobre">
+      <h2>Sobre</h2>
+      <p>O projeto Acolher Invisível promove acessibilidade e inclusão em locais de lazer, cultura e gastronomia, voltado para pessoas com deficiências ocultas. Criamos espaços de convivência mais humanos, acolhedores e empáticos.</p>
+      <img class="section-img" src="https://images.unsplash.com/photo-1532635241-17e820acc59f" alt="Inclusão e convivência">
+    </section>
+
+    <section id="objetivos">
+      <h2>Objetivos</h2>
+      <p>Conscientizar, treinar e certificar estabelecimentos e espaços de convivência, criando ambientes inclusivos, acolhedores e acessíveis.</p>
+      <img class="section-img" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" alt="Treinamento e capacitação">
+    </section>
+
+    <section id="parceiros">
+      <h2>Parceiros</h2>
+      <p>Restaurantes, bibliotecas, museus e organizações sociais comprometidos com a inclusão.</p>
+      <img class="section-img" src="https://images.unsplash.com/photo-1521791136064-7986c2920216" alt="Parceiros e colaboração">
+    </section>
+
+    <section id="espacos">
+      <h2>Espaços Acolhedores</h2>
+      <div class="cards">
+        <div class="card" onclick="abrirModal('Restaurante Inclusivo','Jantar Temático','Cardápio em braile, Espaço silencioso, Atendentes capacitados')">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5" alt="Restaurante Inclusivo">
+          <h3>Restaurante Inclusivo</h3>
+          <p>Experiência gastronômica acessível</p>
+        </div>
+        <div class="card" onclick="abrirModal('Museu da Cultura','Exposição de Arte','Audioguia, Trilhas sensoriais, Espaços de descanso')">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994" alt="Museu da Cultura">
+          <h3>Museu da Cultura</h3>
+          <p>Arte e história para todos</p>
+        </div>
+        <div class="card" onclick="abrirModal('Parque Verde','Feira ao ar livre','Pictogramas, Áreas silenciosas, Sanitários adaptados')">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Parque Verde">
+          <h3>Parque Verde</h3>
+          <p>Lazer e natureza inclusiva</p>
+        </div>
+        <div class="card" onclick="abrirModal('Biblioteca Central','Clube de Leitura','Livros em áudio, Fonte ampliada, Espaços de leitura silenciosa')">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac" alt="Biblioteca Central">
+          <h3>Biblioteca Central</h3>
+          <p>A leitura acessível para todos</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="fecharModal()">&times;</span>
+      <h2 id="local"></h2>
+      <p><strong>Evento:</strong> <span id="evento"></span></p>
+      <p><strong>Acessibilidade:</strong> <span id="acessibilidade"></span></p>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Acolher Invisível – Inclusão e Acessibilidade Invisível
+  </footer>
+
+  <script>
+    function abrirModal(local, evento, acessibilidade){
+      document.getElementById("local").innerText = local;
+      document.getElementById("evento").innerText = evento;
+      document.getElementById("acessibilidade").innerText = acessibilidade;
+      document.getElementById("modal").style.display = "block";
+    }
+
+    function fecharModal(){
+      document.getElementById("modal").style.display = "none";
+    }
+
+    window.onclick = function(event){
+      let modal = document.getElementById("modal");
+      if(event.target == modal){
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
